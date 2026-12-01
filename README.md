@@ -6,7 +6,7 @@
 
 A checkers engine in a single `main.py` (at most 4,096 bytes as committed,
 Python 3.13 standard library only) for the make.fun tiny-checkers bounty.
-It plays every game of the gauntlet through the env at `MAKEFUN_ENV_URL`.
+It plays through the env at `MAKEFUN_ENV_URL`.
 
 ## The engine
 
@@ -49,8 +49,8 @@ is the squares its piece stands on in turn: `c3d4`, `a3c5e7`.
 - `main.py` is the whole engine: at most 4,096 bytes as committed,
   Python 3.13, standard library only. It reads, imports or execs no other
   file in the repository.
-- The rest of the tree (this README, LICENSE, `.makefun/owner.json`) is
-  at most 8,192 bytes in all, and no file over 4,096.
+- The rest of the tree is at most 8,192 bytes in all, and no file
+  over 4,096.
 
 ## The clock
 
