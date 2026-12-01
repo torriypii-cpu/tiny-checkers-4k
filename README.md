@@ -24,9 +24,9 @@ It plays every game of the gauntlet through the env at `MAKEFUN_ENV_URL`.
 - Deterministic: no wall clock in the search, no unseeded randomness.
   The 40-ply no-capture draw and the 400-ply cap are part of the search.
 
-`main.py` is the golfed engine packed with `zlib` + base85 (unpacker and
-payload together within the 4,096-byte cap); the source it unpacks is the
-engine above, written from scratch for this bounty.
+`main.py` is the golfed engine packed with the kit's own `makefun
+compress` (lzma); the readable source it unpacks (`golf.py`, kept beside
+the repository) is the engine above, written from scratch for this bounty.
 
 ## The lifecycle
 
@@ -54,8 +54,8 @@ is the squares its piece stands on in turn: `c3d4`, `a3c5e7`.
 The env gives the engine 15 seconds of thinking a game, 360 for a trial
 of 24 games, and at most 10 seconds a move. The search is sized by
 a fixed node budget (24,000 nodes a move), never by `clock_left_ms`:
-locally a full practice trial uses about 212 seconds of the 360-second
-clock, with the slowest single move around 1.4 seconds.
+locally a full practice trial uses about 232 seconds of the 360-second
+clock, with the slowest single move around a second.
 
 ## Local results
 
@@ -68,6 +68,9 @@ Practice trials run locally against the kit's env and scorer:
 - Final engine (v2 + null-move pruning, 24,000 nodes): Elo 1297 on
   trial-5, the best local result; it drew a game against the
   nodes-32k+1 odds level (a man down). No time loss in any trial.
+- The packed submission binary itself (kit `makefun compress`): Elo
+  1270 on trial-6 (3 won, 18 drawn, 3 lost), 218.2 seconds of thinking
+  of the 360-second clock, slowest move 1.5 seconds, no time loss.
 
 The leaderboard's top-10 bar was Elo 1340 when this was built, so the
 engine is close to, but not yet above, the paid places.
