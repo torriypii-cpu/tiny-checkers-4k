@@ -31,16 +31,17 @@ the readable source `golf.py`, kept beside the repository.
 3. Once the game is `over`, `POST /game {}` starts the next one; when it
    answers `{"status": "done"}`, the trial is over: exit.
 
-## Local results
+## This version
 
-Practice trials with the kit's env and scorer (24 games each):
+This build is a clean re-implementation, written from a functional
+specification (design and parameter values) of the previous build and
+then verified against it behaviourally:
 
-- This engine (v3): Elo 1621 (8 won, 11 drawn, 5 lost) and 1574
-  (5 won, 14 drawn, 5 lost), thinking 204 and 212 seconds of
-  the 360-second budget, slowest move 0.67 seconds, no time loss.
-- Over 240 games on a desktop PC (six parallel trials) it averaged
-  Elo 1520; the engine it replaces pooled Elo 1336 over 480 games on
-  the same setup.
-- Its chosen moves match the previous version on all 8,942 non-terminal
-  positions of a 9,000-position differential test; the gain over that
-  version is search speed (about 20% less thinking time), not new play.
+- Differential test against the reference move generator: 0 mismatches
+  over 9,000 positions (1,784 of them capture positions).
+- Its chosen moves match the previous build on all 8,942 non-terminal
+  positions of that set; static evaluation matches on all 9,000.
+- Practice trials (kit env and scorer, 24 games each): Elo 1486
+  (4 won, 13 drawn, 7 lost) and 1544 (6 won, 11 drawn, 7 lost),
+  mean 1515. Thinking ran 338 and 347 of the 360-second budget,
+  slowest move about 1.0 seconds, no time loss.
