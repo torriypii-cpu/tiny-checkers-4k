@@ -45,3 +45,7 @@ then verified against it behaviourally:
   (4 won, 13 drawn, 7 lost) and 1544 (6 won, 11 drawn, 7 lost),
   mean 1515. Thinking ran 338 and 347 of the 360-second budget,
   slowest move about 1.0 seconds, no time loss.
+- The readable source was written from the specification across
+  several sessions and revised against the differential results;
+  the packed `main.py` committed here is byte-identical to the
+  build those trials ran.
